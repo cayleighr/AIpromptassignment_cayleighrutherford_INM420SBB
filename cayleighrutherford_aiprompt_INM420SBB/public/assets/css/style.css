@@ -1,0 +1,216 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Card Container */
+.persona-card {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    background-color: #0b1426;
+    color: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Side: Profile Image & Name */
+.profile-side {
+    flex: 1.1;
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+}
+
+.profile-side img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom center;
+    z-index: 1;
+}
+
+.profile-info {
+    position: relative;
+    z-index: 2;
+}
+
+.profile-info h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.profile-info p {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+/* Right Side: Content Area */
+.content-side {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section Headings */
+h2 {
+    color: #f59e0b; /* Amber Accent */
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Top Layout */
+.top-split-section {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+    align-items: start;
+    background-color: #122138;
+    padding: 50px 40px;
+}
+
+.top-split-section .content-block {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.about-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/* Demographics Table Layout */
+.meta-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 6px;
+}
+
+.meta-label {
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.meta-value {
+    font-weight: 400;
+    color: #ffffff;
+}
+
+/* Computer Literacy */
+.rating-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #334155;
+}
+
+.dot.active {
+    background-color: #a3e635;
+}
+
+/* Bottom Layout */
+.bottom-matrix-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 50px 40px;
+}
+
+.content-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-matrix-grid .content-block:last-child {
+    grid-column: 2;
+}
+
+/* Bullet Points Styling */
+ul {
+    list-style: none;
+}
+
+li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+li::before {
+    content: "•";
+    color: #a3e635;
+    font-size: 1.4rem;
+    position: absolute;
+    left: 0;
+    top: -3px;
+}
+
+/* Media Query */
+@media (max-width: 900px) {
+    .persona-card {
+        flex-direction: column;
+    }
+    .profile-side {
+        min-height: 350px;
+        min-height: auto; 
+        padding: 0;
+    }
+    .profile-side img {
+        position: relative;
+        width: 100%;
+        height: auto;
+        object-fit: contain; 
+    }
+    .top-split-section, .bottom-matrix-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
